@@ -72,26 +72,6 @@ def get_token():
     if not NAPSTER_API_KEY:
         raise HTTPException(status_code=500, detail="NAPSTER_API_KEY not configured")
 
-    state = load_state()
-    completed_beats = state.get("session_count", 0)
-    phase = state.get("monster_method_phase", 0)
-    points = state.get("unlock_points", 0)
-    ghosts = state.get("ghosts_unlocked", [])
-
-    profile = {
-        "monster_method_beats_completed": completed_beats,
-        "monster_method_phase": phase,
-        "unlock_points": points,
-        "ghosts_unlocked": ghosts,
-    }
-    if completed_beats > 0:
-        profile["context"] = (
-            f"This writer has completed {completed_beats} Monster Method beat(s) "
-            f"and is currently in phase {phase} of their story. "
-            f"They have {points} unlock point(s). "
-            + (f"They have unlocked: {', '.join(ghosts)}." if ghosts else "No ghost reveals yet.")
-        )
-
     resp = requests.post(
         f"{NAPSTER_BASE_URL}/public/agents/{AGENT_ID}/connections",
         headers={"X-Api-Key": NAPSTER_API_KEY, "Content-Type": "application/json"},
@@ -99,7 +79,6 @@ def get_token():
             "channelType": "webrtc",
             "externalClientId": WRITER_ID,
             "disableIdleTimeout": True,
-            "externalClientProfile": profile,
         },
         timeout=15,
     )
