@@ -15,6 +15,7 @@ from dotenv import load_dotenv
 
 from exorcise import exorcise_prose
 from tarot import draw_tarot
+from ghosts import get_newly_unlocked, get_next_ghost
 
 load_dotenv()
 
@@ -149,6 +150,8 @@ async def function_record_progress(request: Request):
     """
     Vesper calls this when the writer completes a Monster Method beat or session goal.
     Expected: { "phase": int, "note": str, "points": int }
+
+    Returns all newly-crossed ghost thresholds (may be multiple if points jump is large).
     """
     body = await request.json()
     args = body.get("arguments", body)  # Napster may wrap in arguments
@@ -157,37 +160,45 @@ async def function_record_progress(request: Request):
 
     phase = args.get("phase")
     note = args.get("note", "")
-    points = args.get("points", 1)
+    points = int(args.get("points", 1))
 
     if phase is not None:
         state["monster_method_phase"] = max(state["monster_method_phase"], phase)
 
+    points_before = state["unlock_points"]
     state["unlock_points"] += points
     state["session_count"] += 1
 
     if note:
         state["notes"].append(note)
 
-    # Check ghost unlocks (thresholds TBD — placeholder logic)
-    unlocked = None
-    if state["unlock_points"] >= 5 and "ghost_1" not in state["ghosts_unlocked"]:
-        state["ghosts_unlocked"].append("ghost_1")
-        unlocked = "ghost_1"
+    # Unlock ALL ghosts whose threshold is newly crossed — no duplicates
+    newly_unlocked = get_newly_unlocked(
+        points_before=points_before,
+        points_after=state["unlock_points"],
+        already_unlocked=state["ghosts_unlocked"],
+    )
+    for ghost in newly_unlocked:
+        state["ghosts_unlocked"].append(ghost["id"])
+
+    # Compute next ghost for the response
+    next_ghost = get_next_ghost(
+        points=state["unlock_points"],
+        already_unlocked=state["ghosts_unlocked"],
+    )
 
     save_state(state)
 
-    response = {
-        "result": {
-            "acknowledged": True,
-            "total_points": state["unlock_points"],
-            "monster_method_phase": state["monster_method_phase"],
-            "session_count": state["session_count"],
-        }
+    result_payload = {
+        "acknowledged": True,
+        "total_points": state["unlock_points"],
+        "monster_method_phase": state["monster_method_phase"],
+        "session_count": state["session_count"],
+        "ghosts_newly_unlocked": [g["id"] for g in newly_unlocked],
+        "next_ghost": next_ghost,
     }
-    if unlocked:
-        response["result"]["ghost_unlocked"] = unlocked
 
-    return response
+    return {"result": result_payload}
 
 
 # ---------------------------------------------------------------------------
@@ -195,7 +206,18 @@ async def function_record_progress(request: Request):
 # ---------------------------------------------------------------------------
 @app.get("/state")
 def get_state():
-    return load_state()
+    """
+    Returns full writer state plus computed ghost-progress fields for the frontend:
+      - unlock_points:    total points earned
+      - ghosts_unlocked:  list of unlocked ghost ids
+      - next_ghost:       {id, title, threshold, points_remaining} or null if all unlocked
+    """
+    state = load_state()
+    next_ghost = get_next_ghost(
+        points=state["unlock_points"],
+        already_unlocked=state["ghosts_unlocked"],
+    )
+    return {**state, "next_ghost": next_ghost}
 
 @app.post("/state/reset")
 def reset_state():
