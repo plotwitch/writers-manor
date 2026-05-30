@@ -298,6 +298,3 @@ def exorcise_prose(text: str) -> ExorcismResult:
              "Use periods and commas like a person.")
 
     return result
-e a person.")
-
-    return result
