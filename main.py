@@ -10,7 +10,7 @@ import requests
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, FileResponse
+from fastapi.responses import JSONResponse
 from dotenv import load_dotenv
 
 from exorcise import exorcise_prose
@@ -62,27 +62,6 @@ def save_state(state: dict):
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "vesper-manor-api"}
-
-
-# ---------------------------------------------------------------------------
-# TEMPORARY — KB source serving (REMOVE AFTER KB INGESTION)
-# Napster KB ingestion only fetches from public URLs. Rather than push Tasha's
-# proprietary materials to public GitHub, we serve them transiently from here
-# behind an obscure token path, let Napster ingest once, then delete this block
-# and the kb_temp/ folder. See teardown note in HANDOFF.md.
-# ---------------------------------------------------------------------------
-KB_TEMP_TOKEN = "***REDACTED***"
-KB_TEMP_DIR = Path(__file__).parent / "kb_temp"
-
-@app.get("/kb-src/{token}/{filename}")
-def kb_src(token: str, filename: str):
-    if token != KB_TEMP_TOKEN:
-        raise HTTPException(status_code=404, detail="Not found")
-    # prevent path traversal — only serve flat files in kb_temp
-    safe = KB_TEMP_DIR / Path(filename).name
-    if not safe.is_file():
-        raise HTTPException(status_code=404, detail="Not found")
-    return FileResponse(safe)
 
 
 # ---------------------------------------------------------------------------
