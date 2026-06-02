@@ -56,7 +56,10 @@ export default function FlowRail({
     <div className="fr-journal" style={journalStyle} aria-label="Story beat journal">
 
       {/* ── Header: stage + beat + counter ── */}
-      <div className="fr-header">
+      <div
+        className="fr-header"
+        title="Your Monster Method beat sheet. You work one beat at a time with Vesper, then save each one to the Library."
+      >
         <p className="fr-eyebrow">The Journal</p>
         <div className="fr-stage-line">
           <span className="fr-stage-num">Stage {stageNumber}</span>
@@ -91,6 +94,7 @@ export default function FlowRail({
               className="fr-btn fr-btn-start"
               onClick={onStart}
               aria-label={`Begin beat: ${beatName}`}
+              title="Start this beat — Vesper will frame what it's for and guide you through it."
             >
               Begin this beat
             </button>
@@ -109,6 +113,7 @@ export default function FlowRail({
                   className="fr-btn fr-btn-ghost"
                   onClick={onCrystallize}
                   aria-label="Mark this beat as landed"
+                  title="Tell Vesper you've got this beat figured out."
                 >
                   Mark as landed
                 </button>
@@ -119,6 +124,7 @@ export default function FlowRail({
                 onClick={onContinue}
                 disabled={isCapturing}
                 aria-label="Continue to next beat without capturing"
+                title="Move on to the next beat now. Beats you pass are saved together the next time you capture."
               >
                 Keep going
               </button>
@@ -132,6 +138,7 @@ export default function FlowRail({
                     ? `Capture ${pendingCount + 1} beats in the Library`
                     : "Capture this beat in the Library"
                 }
+                title="Record your progress, then write this beat into your beat sheet over in the Library (opens in a new tab)."
               >
                 {isCapturing
                   ? "Recording…"

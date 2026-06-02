@@ -67,10 +67,23 @@
   line-height: 1;
   opacity: 0.85;
 }
+.ld-text {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
 .ld-label {
   font-size: 13px;
   font-style: italic;
   letter-spacing: 0.08em;
+}
+.ld-sub {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  margin-top: 1px;
 }
 .ld-arrow {
   font-size: 11px;

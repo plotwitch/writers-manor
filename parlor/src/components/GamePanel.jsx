@@ -16,9 +16,14 @@ const POLL_INTERVAL_MS = 10_000;
 const STATE_URL = "/state";
 const TOTAL_STAGES = STAGES.length; // 6
 
+// Tease the next reveal WITHOUT spoiling its name (and never show the raw
+// backend "[PLACEHOLDER: …]" titles). Reveals themselves fire at the story's
+// turning points; this is just an atmospheric nudge of how close the next is.
 function nextGhostLabel(state) {
-  if (state?.next_ghost?.title) return state.next_ghost.title;
-  return "Next ghost";
+  const remaining = state?.next_ghost?.points_remaining;
+  if (remaining == null) return "The manor is quiet… for now";
+  if (remaining <= 0) return "A presence stirs…";
+  return `A presence draws near — ${remaining} pt${remaining === 1 ? "" : "s"} away`;
 }
 
 export default function GamePanel({ onGhostUnlocked }) {
@@ -61,7 +66,10 @@ export default function GamePanel({ onGhostUnlocked }) {
   const currentStage = STAGES[Math.min(currentPhase, TOTAL_STAGES - 1)];
 
   return (
-    <div className="gp-candelabra">
+    <div
+      className="gp-candelabra"
+      title="Each candle is a stage of your story. Complete a stage and its candle lights — and something in the manor stirs awake."
+    >
       <p className="gp-eyebrow">The Candelabra</p>
 
       {/* ── Six candles ── */}
