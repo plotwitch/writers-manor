@@ -1,0 +1,138 @@
+/* ===================================================
+   ParlorScene2D — full-viewport 2D parlor
+   =================================================== */
+
+.ps2d-scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0a0404;
+  /* Subtle entrance: fade up from black */
+  animation: ps2d-entrance 1.4s ease-out both;
+}
+
+@keyframes ps2d-entrance {
+  0%   { opacity: 0; filter: brightness(0); }
+  35%  { opacity: 0.6; filter: brightness(0.3); }
+  100% { opacity: 1; filter: brightness(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps2d-scene { animation: none; }
+}
+
+/* The parlor background image — fills the viewport, covers */
+.ps2d-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("/parlor/parlor-bg.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+/* Soft vignette around the edges for depth */
+.ps2d-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse 100% 100% at 50% 50%,
+    transparent 35%,
+    rgba(0, 0, 0, 0.5) 75%,
+    rgba(0, 0, 0, 0.85) 100%);
+}
+
+/* ── Translucent dust motes — CSS-only ─────────────── */
+.ps2d-motes {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ps2d-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255, 200, 130, 0.6) 0%,
+    rgba(255, 200, 130, 0.15) 60%,
+    transparent 100%);
+  filter: blur(0.5px);
+  opacity: 0.4;
+  animation: ps2d-mote-drift 12s ease-in-out infinite;
+  animation-iteration-count: infinite;
+}
+
+@keyframes ps2d-mote-drift {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0; }
+  20%  { opacity: 0.5; }
+  50%  { transform: translate(8px, -14px) scale(1.2); opacity: 0.7; }
+  80%  { opacity: 0.4; }
+  100% { transform: translate(-6px, 18px) scale(0.9); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps2d-mote { animation: none; opacity: 0.3; }
+}
+
+/* ── Vesper HTML overlay ──────────────────────────── */
+.vesper-video-source {
+  position: fixed;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  height: 62vh;
+  max-height: 740px;
+  aspect-ratio: 3 / 4;
+  z-index: 4;
+  border: 1px solid rgba(201, 168, 124, 0.25);
+  border-radius: 4px;
+  overflow: hidden;
+  background: transparent;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.7),
+    0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.vesper-video-source .vesper-sdk-mount {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+}
+
+.vesper-video-source .vesper-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .vesper-video-source {
+    top: 5%;
+    height: 50vh;
+  }
+}
+
+/* ── UI overlay container ──────────────────────────── */
+.ps2d-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.ps2d-ui > * {
+  pointer-events: auto;
+}

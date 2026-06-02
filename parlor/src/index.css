@@ -1,0 +1,29 @@
+/* Global resets — Vesper Manor */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+/* Scroll within the sidebar only — body stays locked */
+body {
+  font-family: 'Cormorant Garamond', 'Palatino Linotype', Palatino, Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus visible ring — accessible but subtle */
+:focus-visible {
+  outline: 2px solid rgba(201, 168, 124, 0.7);
+  outline-offset: 3px;
+}

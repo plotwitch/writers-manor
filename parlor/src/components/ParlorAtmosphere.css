@@ -1,0 +1,246 @@
+/* ===================================================
+   Vesper Manor — Parlor legacy styles
+   Kept for: design tokens (:root vars), the ghost
+   reveal modal, and the SDK-fallback avatar frame.
+   The new scene + furniture styles live in
+   ParlorScene.css + ParlorFurniture.css.
+   =================================================== */
+
+:root {
+  --gold:       #c9a87c;
+  --gold-dim:   #8a6a3e;
+  --gold-glow:  rgba(201, 168, 124, 0.18);
+  --crimson:    #6b1a1a;
+  --deep-bg:    #0a0404;
+  --panel-bg:   rgba(10, 4, 4, 0.88);
+  --panel-border: rgba(201, 168, 124, 0.25);
+  --text-body:  #c8bfb0;
+  --text-dim:   #7a6e60;
+  --serif:      'Cormorant Garamond', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+}
+
+/* ── SDK fallback avatar (only shown when Napster can't connect) ── */
+.vesper-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.vesper-fallback-frame {
+  width: 220px;
+  height: 280px;
+  border: 2px solid var(--panel-border);
+  border-radius: 4px;
+  background:
+    linear-gradient(160deg, #1a0808 0%, #0d0404 60%, #0a0303 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 40px rgba(201,168,124,0.1),
+    inset 0 0 60px rgba(0,0,0,0.6);
+}
+.vesper-fallback-frame::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 190px;
+  background:
+    linear-gradient(to top,
+      rgba(201,168,124,0.12) 0%,
+      rgba(120,60,60,0.08) 40%,
+      transparent 70%);
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  clip-path: polygon(
+    20% 100%, 80% 100%,
+    88% 60%, 92% 40%,
+    85% 25%, 78% 15%,
+    65% 5%, 50% 0%,
+    35% 5%, 22% 15%,
+    15% 25%, 8% 40%,
+    12% 60%
+  );
+}
+.vesper-fallback-label {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+}
+
+/* ── Ghost reveal modal ─────────────────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: backdropIn 0.4s ease;
+}
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop { animation: none; }
+  .ghost-modal    { animation: none; }
+}
+
+.ghost-modal {
+  background:
+    linear-gradient(150deg, #1a0808 0%, #100404 50%, #0a0202 100%);
+  border: 1px solid rgba(201,168,124,0.35);
+  border-radius: 6px;
+  max-width: 460px;
+  width: 100%;
+  padding: 36px 32px 28px;
+  position: relative;
+  box-shadow:
+    0 0 60px rgba(100,20,20,0.4),
+    0 0 120px rgba(0,0,0,0.8);
+  animation: modalIn 0.45s cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-ornament {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 12px;
+  filter: sepia(1) saturate(0.3) brightness(0.8);
+}
+.modal-ghost-eyebrow {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 8px;
+}
+.modal-ghost-title {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: normal;
+  color: var(--gold);
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+.modal-ghost-lore {
+  /* Typewriter face — the reveals are literally typed pages in-world */
+  font-family: "Courier New", Courier, "Courier Prime", monospace;
+  font-size: 14px;
+  color: var(--text-body);
+  line-height: 1.85;
+  font-style: normal;
+  letter-spacing: 0.01em;
+  padding: 16px;
+  border: 1px solid rgba(201,168,124,0.12);
+  border-radius: 3px;
+  background: rgba(0,0,0,0.3);
+  margin-bottom: 24px;
+}
+.modal-close-btn {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--panel-border);
+  border-radius: 3px;
+  color: var(--gold-dim);
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.modal-close-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-close-btn { transition: none; }
+}
+
+/* ── Ghost modal upgrade: image + scrolling text ───── */
+.ghost-modal--upgraded {
+  max-width: 520px;
+  padding: 0;
+  overflow: hidden;
+}
+.ghost-modal-image-frame {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.ghost-modal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+.ghost-modal-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 30%,
+      rgba(80, 10, 10, 0.6) 0%,
+      rgba(20, 4, 4, 0.9) 50%,
+      rgba(5, 1, 1, 1) 100%),
+    repeating-linear-gradient(
+      -30deg,
+      rgba(100, 30, 30, 0.07) 0px,
+      rgba(100, 30, 30, 0.07) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+}
+.ghost-modal-image-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent 0%, #100404 100%);
+}
+.ghost-modal-body {
+  padding: 20px 32px 28px;
+}
+.modal-ghost-lore--scrollable {
+  max-height: 180px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-dim) transparent;
+}
+.modal-ghost-lore--scrollable p {
+  margin-bottom: 1em;
+}
+.modal-ghost-lore--scrollable p:last-child {
+  margin-bottom: 0;
+}
+.modal-ghost-lore--scrollable::-webkit-scrollbar {
+  width: 4px;
+}
+.modal-ghost-lore--scrollable::-webkit-scrollbar-track {
+  background: transparent;
+}
+.modal-ghost-lore--scrollable::-webkit-scrollbar-thumb {
+  background: var(--gold-dim);
+  border-radius: 2px;
+  opacity: 0.5;
+}

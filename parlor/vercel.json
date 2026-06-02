@@ -1,0 +1,31 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/token",
+      "destination": "https://web-production-06dfb.up.railway.app/token"
+    },
+    {
+      "source": "/state",
+      "destination": "https://web-production-06dfb.up.railway.app/state"
+    },
+    {
+      "source": "/functions/:path*",
+      "destination": "https://web-production-06dfb.up.railway.app/functions/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.(js|css|woff2|png|jpg|jpeg|webp|svg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+/* ===================================================
+   GamePanel — The Candelabra
+   Six candles, one per Monster Method stage.
+   Lit = stage completed. Current = the one being worked.
+   Parchment background, dark readable text.
+   =================================================== */
+
+.gp-candelabra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.gp-eyebrow {
+  font-family: var(--serif);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--parchment-edge);
+  margin: 0;
+  align-self: flex-start;
+  font-weight: 600;
+}
+
+/* ── Candles ── */
+.gp-candles {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 18px 4px 0;
+  position: relative;
+}
+
+.gp-candle {
+  position: relative;
+  width: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 0;
+  max-width: 36px;
+  min-width: 18px;
+}
+
+.gp-flame {
+  position: relative;
+  width: 10px;
+  height: 16px;
+  margin-bottom: 1px;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.gp-flame-inner {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 70% at 50% 80%,
+      #fff3a8 0%,
+      #ffc66e 35%,
+      #ff7a1a 70%,
+      rgba(180, 30, 0, 0.6) 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  filter: blur(0.2px);
+  animation: gp-flicker 1.8s ease-in-out infinite alternate;
+}
+.gp-flame-glow {
+  position: absolute;
+  top: -6px; left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 28px;
+  background: radial-gradient(circle, rgba(255, 170, 60, 0.6) 0%, transparent 70%);
+  filter: blur(3px);
+  z-index: -1;
+  animation: gp-glow 1.8s ease-in-out infinite alternate;
+}
+
+.gp-wick {
+  width: 1.5px;
+  height: 3px;
+  background: #2a1810;
+  margin-bottom: 0;
+}
+
+.gp-pillar {
+  position: relative;
+  width: 14px;
+  height: 56px;
+  background:
+    linear-gradient(to right,
+      #d4c8a8 0%,
+      #ece2c4 40%,
+      #f5edd5 55%,
+      #d4c8a8 100%);
+  border-radius: 2px 2px 1px 1px;
+  box-shadow:
+    inset -2px 0 2px rgba(0, 0, 0, 0.15),
+    inset 2px 0 2px rgba(255, 255, 255, 0.15);
+}
+
+.gp-pillar-melt {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 4px;
+  height: 9px;
+  background: linear-gradient(to bottom, #f5edd5, transparent);
+  border-radius: 0 2px 4px 1px;
+  opacity: 0.7;
+}
+
+.gp-cup {
+  width: 22px;
+  height: 8px;
+  margin-top: -1px;
+  background:
+    linear-gradient(to bottom,
+      #b88838 0%,
+      #8a6020 60%,
+      #5a3c10 100%);
+  border-radius: 1px 1px 4px 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 160, 0.4),
+    0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.gp-candle--lit .gp-flame,
+.gp-candle--current .gp-flame {
+  opacity: 1;
+}
+.gp-candle--current .gp-flame-inner {
+  animation-duration: 1.3s;
+}
+
+.gp-candle--lit .gp-pillar,
+.gp-candle--current .gp-pillar {
+  background:
+    linear-gradient(to right,
+      #c8b894 0%,
+      #f0e2bc 35%,
+      #fff0d0 50%,
+      #f0e2bc 65%,
+      #c8b894 100%);
+  box-shadow:
+    inset -2px 0 2px rgba(0, 0, 0, 0.1),
+    inset 2px 0 2px rgba(255, 240, 200, 0.25),
+    0 0 6px rgba(255, 170, 60, 0.18);
+}
+
+@keyframes gp-flicker {
+  0%   { transform: scaleY(1)    scaleX(1)    translateY(0); }
+  25%  { transform: scaleY(1.04) scaleX(0.97) translateY(-0.3px); }
+  50%  { transform: scaleY(0.97) scaleX(1.03) translateY(0.2px); }
+  75%  { transform: scaleY(1.02) scaleX(0.98) translateY(-0.1px); }
+  100% { transform: scaleY(0.99) scaleX(1.01) translateY(0); }
+}
+@keyframes gp-glow {
+  0%   { opacity: 0.7; transform: translateX(-50%) scale(0.95); }
+  50%  { opacity: 1;   transform: translateX(-50%) scale(1.05); }
+  100% { opacity: 0.8; transform: translateX(-50%) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-flame-inner,
+  .gp-flame-glow { animation: none; }
+  .gp-candle--lit .gp-flame,
+  .gp-candle--current .gp-flame { opacity: 1; }
+}
+
+/* ── Brass base / summary ── */
+.gp-base {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 4px 0;
+  border-top: 1px solid rgba(90, 56, 24, 0.4);
+  margin-top: 2px;
+}
+
+.gp-stage-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.gp-stage-num {
+  font-family: var(--serif);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--parchment-edge);
+  font-weight: 600;
+}
+.gp-stage-name {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--parchment-ink);
+  font-style: italic;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+}
+
+.gp-points-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--parchment-ink-2);
+}
+.gp-points-value {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--parchment-ink);
+  line-height: 1;
+  font-weight: 700;
+}
+.gp-points-unit {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--parchment-faded);
+  font-weight: 500;
+}
+.gp-ghost-count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--parchment-faded);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+.gp-ghost-glyph {
+  font-size: 14px;
+  color: var(--parchment-ink);
+}
+
+/* ── Footer ── */
+.gp-footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(90, 56, 24, 0.25);
+  margin-top: 6px;
+}
+.gp-next-ghost {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--parchment-ink-2);
+  margin: 0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.gp-refresh {
+  background: transparent;
+  border: 1px solid rgba(90, 56, 24, 0.5);
+  border-radius: 2px;
+  color: var(--parchment-ink);
+  font-family: var(--serif);
+  font-size: 14px;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+.gp-refresh:hover:not(:disabled) {
+  border-color: var(--parchment-ink);
+  color: var(--parchment-ink);
+  background: rgba(90, 56, 24, 0.1);
+}
+.gp-refresh:disabled { opacity: 0.4; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  .gp-refresh { transition: none; }
+}
+
+.gp-error {
+  font-size: 10px;
+  color: #8a1818;
+  font-style: italic;
+  margin: 4px 0 0;
+  font-weight: 600;
+}

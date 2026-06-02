@@ -1,0 +1,123 @@
+/* AccessibilityLayer — captions + text input, gothic Parlor styling */
+
+.a11y-layer {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60; /* above the room, below the ghost modal */
+  width: min(680px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none; /* let clicks pass except on the controls/captions */
+}
+
+.a11y-layer > * {
+  pointer-events: auto;
+}
+
+/* ── Captions ─────────────────────────────────────── */
+.a11y-captions {
+  max-height: 168px;
+  overflow-y: auto;
+  background: rgba(12, 8, 10, 0.86);
+  border: 1px solid rgba(196, 158, 90, 0.28);
+  border-radius: 12px;
+  padding: 12px 16px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(196, 158, 90, 0.5) transparent;
+}
+
+.a11y-line {
+  margin: 0 0 6px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #f3e9d6; /* warm off-white — AA contrast on the dark panel */
+}
+
+.a11y-line:last-child { margin-bottom: 0; }
+
+.a11y-who {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.a11y-line--vesper .a11y-who { color: #6fd3c4; } /* Vesper teal */
+.a11y-line--you .a11y-who { color: #c49e5a; }    /* gold */
+.a11y-line--live { opacity: 0.85; font-style: italic; }
+
+/* ── Controls (CC toggle + text input) ────────────── */
+.a11y-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.a11y-cc-btn {
+  flex: 0 0 auto;
+  min-width: 48px;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f3e9d6;
+  background: rgba(12, 8, 10, 0.86);
+  border: 1px solid rgba(196, 158, 90, 0.4);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.a11y-cc-btn:hover { border-color: rgba(196, 158, 90, 0.8); }
+.a11y-cc-btn.is-on {
+  color: #1a1012;
+  background: #c49e5a;
+  border-color: #c49e5a;
+}
+.a11y-cc-btn:focus-visible { outline: 2px solid #6fd3c4; outline-offset: 2px; }
+
+.a11y-input-form {
+  flex: 1 1 auto;
+  display: flex;
+  gap: 8px;
+  background: rgba(12, 8, 10, 0.86);
+  border: 1px solid rgba(196, 158, 90, 0.4);
+  border-radius: 10px;
+  padding: 4px 4px 4px 12px;
+  backdrop-filter: blur(6px);
+}
+
+.a11y-input {
+  flex: 1 1 auto;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f3e9d6;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+}
+.a11y-input::placeholder { color: rgba(243, 233, 214, 0.5); }
+.a11y-input:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.a11y-send-btn {
+  flex: 0 0 auto;
+  padding: 6px 16px;
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #1a1012;
+  background: #c49e5a;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.a11y-send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.a11y-send-btn:hover:not(:disabled) { opacity: 0.9; }
+.a11y-send-btn:focus-visible,
+.a11y-input:focus-visible { outline: 2px solid #6fd3c4; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .a11y-cc-btn, .a11y-send-btn { transition: none; }
+}
