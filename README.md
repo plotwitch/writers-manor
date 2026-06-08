@@ -58,7 +58,6 @@ FastAPI backend (Railway)
 
 - Best Creative Use Case
 - Best Use of Memory Continuity
-- Best Multi-Surface Integration
 
 ---
 
