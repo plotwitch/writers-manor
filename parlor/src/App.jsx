@@ -19,6 +19,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import NapsterCompanionApiSdk from "@touchcastllc/napster-companion-api";
 import "@touchcastllc/napster-companion-api/styles";
+import { Analytics } from "@vercel/analytics/react";
 
 import "./components/ParlorAtmosphere.css"; // shared :root tokens + ghost modal + fallback styles (Hermes dropped this import)
 import "./components/ParlorFurniture.css";
@@ -259,6 +260,9 @@ export default function App() {
       {pendingGhost && (
         <GhostModal ghost={pendingGhost} onClose={dismissGhost} />
       )}
+
+      {/* ── Vercel Web Analytics ── */}
+      <Analytics />
     </>
   );
 }
